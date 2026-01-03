@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pediatric Nursing Flashcards - Chapter 16: Health Problems of the School-Age Child</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f0f9f0 0%, #e6f5e6 100%);
+            min-height: 100vh;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            height: 96vh;
+            background: #f9fdf9;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(76, 175, 80, 0.2);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 3px solid #4CAF50;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: #f0f9f0;
+            padding: 12px 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><path d="M50,20 L80,50 L70,80 L30,80 L20,50 Z" fill="white"/><circle cx="50" cy="40" r="15" fill="white"/><path d="M30,50 L70,50" stroke="white" stroke-width="3"/><path d="M40,60 L60,60" stroke="white" stroke-width="3"/><path d="M50,20 L50,40" stroke="white" stroke-width="3"/></svg>');
+            background-size: 80px 80px;
+        }
+        
+        .header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+            position: relative;
+            color: #f0f9f0;
+            line-height: 1.2;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+        
+        .header .subtitle {
+            font-size: 0.9rem;
+            opacity: 0.95;
+            position: relative;
+            color: #e6f5e6;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .progress {
+            background: #4CAF50;
+            height: 6px;
+            width: 100%;
+            flex-shrink: 0;
+            border-radius: 0 0 5px 5px;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #8BC34A, #4CAF50);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .section-nav {
+            display: flex;
+            gap: 6px;
+            padding: 8px 10px;
+            background: linear-gradient(135deg, #388E3C, #4CAF50);
+            border-bottom: 1px solid #A5D6A7;
+            flex-shrink: 0;
+            overflow-x: auto;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .section-btn {
+            padding: 5px 10px;
+            border: 2px solid #A5D6A7;
+            background: rgba(255, 255, 255, 0.95);
+            color: #388E3C;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            flex-shrink: 0;
+            min-width: 120px;
+            text-align: center;
+        }
+        
+        .section-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(76, 175, 80, 0.4);
+        }
+        
+        .section-btn.active {
+            background: linear-gradient(135deg, #C8E6C9, #A5D6A7);
+            color: #1B5E20;
+            border-color: #388E3C;
+            box-shadow: 0 6px 12px rgba(76, 175, 80, 0.5);
+        }
+        
+        .flashcard {
+            padding: 12px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #f9fdf9;
+            overflow: hidden;
+            min-height: 0;
+        }
+        
+        .question-container {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            background: white;
+            padding: 12px;
+            border-radius: 10px;
+            border-left: 6px solid #A5D6A7;
+            box-shadow: 0 4px 8px rgba(76, 175, 80, 0.1);
+            flex-shrink: 0;
+        }
+        
+        .question-icon {
+            background: linear-gradient(135deg, #388E3C, #4CAF50);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: bold;
+            flex-shrink: 0;
+            box-shadow: 0 4px 8px rgba(56, 142, 60, 0.4);
+        }
+        
+        .question {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: #2E7D32;
+            flex-grow: 1;
+            font-weight: 500;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+        
+        .multiple-select-indicator {
+            background: #43A047;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            margin-left: 6px;
+            white-space: nowrap;
+            box-shadow: 0 3px 6px rgba(67, 160, 71, 0.3);
+            flex-shrink: 0;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 8px;
+            flex: 1;
+            overflow: hidden;
+            min-height: 0;
+        }
+        
+        .option {
+            padding: 8px 10px;
+            border: 2px solid #C8E6C9;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.85rem;
+            line-height: 1.3;
+            flex-shrink: 0;
+            min-height: 45px;
+        }
+        
+        .option:hover {
+            background: #f1f8e9;
+            border-color: #A5D6A7;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(165, 214, 167, 0.2);
+        }
+        
+        .option-letter {
+            background: #C8E6C9;
+            color: #388E3C;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+            border: 2px solid #A5D6A7;
+        }
+        
+        /* CORRECT - ALWAYS GREEN */
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        
+        .option.correct .option-letter {
+            background: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+        
+        /* INCORRECT - ALWAYS RED */
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        
+        .option.incorrect .option-letter {
+            background: #dc3545;
+            color: white;
+            border-color: #dc3545;
+        }
+        
+        .option.selected {
+            background: #f1f8e9;
+            border-color: #A5D6A7;
+            color: #388E3C;
+        }
+        
+        .option.selected .option-letter {
+            background: #A5D6A7;
+            color: #388E3C;
+            border-color: #4CAF50;
+        }
+        
+        .feedback {
+            padding: 8px 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+        
+        .feedback.correct {
+            background: #d4edda;
+            border: 3px solid #28a745;
+            color: #155724;
+            display: flex;
+        }
+        
+        .feedback.incorrect {
+            background: #f8d7da;
+            border: 3px solid #dc3545;
+            color: #721c24;
+            display: flex;
+        }
+        
+        .feedback-icon {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            background: #C8E6C9;
+            border-top: 2px solid #A5D6A7;
+            flex-shrink: 0;
+            gap: 8px;
+        }
+        
+        .counter {
+            font-weight: bold;
+            color: #388E3C;
+            font-size: 0.9rem;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            border: 2px solid #A5D6A7;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+        
+        .btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #388E3C, #4CAF50);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(56, 142, 60, 0.4);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #4CAF50, #388E3C);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(76, 175, 80, 0.4);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #FFC107, #FF9800);
+            color: #212529;
+        }
+        
+        .btn-warning:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(255, 193, 7, 0.4);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #F44336, #D32F2F);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(244, 67, 54, 0.4);
+        }
+        
+        .rationale {
+            background: linear-gradient(135deg, #FFF3CD, #FFEEAA);
+            border: 3px solid #FFC107;
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: 8px;
+            display: none;
+            box-shadow: 0 4px 12px rgba(255, 193, 7, 0.2);
+            flex-shrink: 0;
+            overflow: hidden;
+            max-height: 120px;
+        }
+        
+        .rationale.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+        
+        .rationale h4 {
+            color: #FF9800;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+        }
+        
+        .rationale p {
+            color: #856404;
+            line-height: 1.4;
+            font-size: 0.8rem;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stats {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            margin-top: 4px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+        
+        .stat {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 8px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            white-space: nowrap;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .cancel-selection {
+            background: linear-gradient(135deg, #F44336, #D32F2F);
+            color: white;
+            margin: 0 auto 8px auto;
+            display: none;
+            box-shadow: 0 4px 10px rgba(244, 67, 54, 0.3);
+            flex-shrink: 0;
+        }
+        
+        .cancel-selection:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(244, 67, 54, 0.4);
+        }
+        
+        .cancel-selection.show {
+            display: flex;
+        }
+        
+        .multiple-select-instructions {
+            text-align: center;
+            color: #388E3C;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+            background: #FFF3CD;
+            padding: 6px;
+            border-radius: 8px;
+            border: 2px solid #FFEEAA;
+            flex-shrink: 0;
+        }
+        
+        .matching-container {
+            background: linear-gradient(135deg, #f9fdf9, #f1f8e9);
+            border-radius: 8px;
+            padding: 10px;
+            border: 2px solid #C8E6C9;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-height: 0;
+        }
+        
+        .matching-question {
+            font-size: 0.85rem;
+            color: #2E7D32;
+            font-weight: 500;
+            margin-bottom: 10px;
+            padding: 8px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #C8E6C9;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            max-height: 3em;
+            flex-shrink: 0;
+        }
+        
+        .matching-options {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 5px;
+            overflow: hidden;
+            padding: 2px;
+            min-height: 0;
+        }
+        
+        .matching-option {
+            padding: 8px;
+            border: 2px dashed #A5D6A7;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #4CAF50;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            overflow: hidden;
+            line-height: 1.2;
+        }
+        
+        .matching-option:hover {
+            background: #f1f8e9;
+            border-style: solid;
+            border-color: #A5D6A7;
+        }
+        
+        .matching-option.correct {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            border-color: #28a745;
+            border-style: solid;
+            color: #155724;
+        }
+        
+        .matching-option.incorrect {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            border-color: #dc3545;
+            border-style: solid;
+            color: #721c24;
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+        }
+        
+        /* Remove all scrollbars */
+        .options,
+        .matching-options,
+        .rationale,
+        .container,
+        .flashcard,
+        body {
+            overflow: hidden !important;
+            -ms-overflow-style: none !important;
+            scrollbar-width: none !important;
+        }
+        
+        .options::-webkit-scrollbar,
+        .matching-options::-webkit-scrollbar,
+        .rationale::-webkit-scrollbar {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                height: 98vh;
+            }
+            
+            .section-btn {
+                min-width: 100px;
+                font-size: 0.7rem;
+                padding: 4px 8px;
+            }
+            
+            .matching-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                padding: 10px 12px;
+            }
+            
+            .header h1 {
+                font-size: 1.2rem;
+            }
+            
+            .navigation {
+                padding: 8px 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 6px;
+            }
+            
+            .counter {
+                order: -1;
+                width: 100%;
+                text-align: center;
+                margin-bottom: 4px;
+                font-size: 0.8rem;
+            }
+            
+            .btn {
+                padding: 6px 10px;
+                font-size: 0.75rem;
+            }
+            
+            .question {
+                font-size: 0.85rem;
+            }
+            
+            .option {
+                font-size: 0.8rem;
+                padding: 6px 8px;
+                min-height: 40px;
+            }
+            
+            .question-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 0.9rem;
+            }
+            
+            .option-letter {
+                width: 22px;
+                height: 22px;
+                font-size: 0.75rem;
+            }
+        }
+        
+        @media (max-height: 700px) {
+            .container {
+                height: 99vh;
+            }
+            
+            .header {
+                padding: 8px 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.1rem;
+            }
+            
+            .header .subtitle {
+                font-size: 0.8rem;
+            }
+            
+            .question-container {
+                padding: 10px;
+                margin-bottom: 6px;
+            }
+            
+            .question {
+                font-size: 0.8rem;
+                line-height: 1.3;
+            }
+            
+            .option {
+                padding: 6px 8px;
+                min-height: 35px;
+                font-size: 0.75rem;
+            }
+            
+            .navigation {
+                padding: 6px 8px;
+            }
+            
+            .rationale {
+                max-height: 80px;
+                padding: 8px;
+            }
+            
+            .feedback {
+                padding: 6px 8px;
+                font-size: 0.75rem;
+            }
+            
+            .option-letter {
+                width: 20px;
+                height: 20px;
+                font-size: 0.7rem;
+            }
+            
+            .stats {
+                display: none;
+            }
+        }
+        
+        @media (max-height: 600px) {
+            .question-container {
+                padding: 8px;
+            }
+            
+            .question-icon {
+                width: 30px;
+                height: 30px;
+                font-size: 0.8rem;
+            }
+            
+            .option {
+                min-height: 30px;
+                padding: 4px 6px;
+                font-size: 0.7rem;
+            }
+            
+            .option-letter {
+                width: 18px;
+                height: 18px;
+                font-size: 0.65rem;
+            }
+            
+            .btn {
+                padding: 5px 8px;
+                font-size: 0.7rem;
+            }
+            
+            .rationale {
+                max-height: 60px;
+                padding: 6px;
+            }
+            
+            .rationale p {
+                font-size: 0.7rem;
+                line-height: 1.3;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌿 Chapter 16: Health Problems of the School-Age Child</h1>
+            <div class="subtitle">Outdoor Injuries & Academic Health - Nature & Learning Theme</div>
+            <div class="stats">
+                <div class="stat">📚 24 MC Questions</div>
+                <div class="stat">🌿 Outdoor Injuries</div>
+                <div class="stat">🏫 School Health</div>
+                <div class="stat">💊 Medication Calculations</div>
+            </div>
+        </div>
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <div class="section-nav">
+            <button class="section-btn active" onclick="setSection('multiple-choice')">Multiple Choice (24)</button>
+            <button class="section-btn" onclick="setSection('matching')">Wound Definitions (7)</button>
+            <button class="section-btn" onclick="setSection('med-math')">Med Math (6)</button>
+            <button class="section-btn" onclick="setSection('all')">All Mixed (37)</button>
+        </div>
+        
+        <div class="flashcard">
+            <div class="question-container">
+                <div class="question-icon" id="questionNumber">1</div>
+                <div class="question" id="question"></div>
+                <div class="multiple-select-indicator" id="multipleSelectIndicator" style="display: none;">Multiple Answers</div>
+            </div>
+            
+            <div class="multiple-select-instructions" id="multipleSelectInstructions" style="display: none;">
+                💡 Select ALL correct answers
+            </div>
+            
+            <div class="options" id="options"></div>
+            
+            <div class="matching-container" id="matchingContainer" style="display: none;">
+                <div class="matching-question" id="matchingQuestion"></div>
+                <div class="matching-options" id="matchingOptions"></div>
+            </div>
+            
+            <button class="btn cancel-selection" id="cancelBtn" onclick="cancelSelection()">
+                🔄 Reset
+            </button>
+            
+            <div class="feedback" id="feedback">
+                <div class="feedback-icon" id="feedbackIcon"></div>
+                <div id="feedbackText"></div>
+            </div>
+            <div class="rationale" id="rationale">
+                <h4>💡 Rationale:</h4>
+                <p id="rationaleText"></p>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button class="btn btn-secondary" id="prevBtn" onclick="previousCard()">
+                ⬅️ Prev
+            </button>
+            <div class="counter" id="counter">1/24</div>
+            <button class="btn btn-warning" id="submitBtn" onclick="submitAnswer()" style="display: none;">
+                ✅ Submit
+            </button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextCard()">
+                Next ➡️
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Chapter 16 Data - Health Problems of the School-Age Child
+        const sections = {
+            'multiple-choice': [
+                {
+                    question: "Deficiency of which vitamin or mineral results in an inadequate inflammatory response?",
+                    options: ["A", "B1", "C", "Zinc"],
+                    correct: 0,
+                    rationale: "A deficiency of vitamin A results in an inadequate inflammatory response. Deficiencies of vitamins B1 and C result in decreased collagen formation. A deficiency of zinc leads to impaired epithelialization."
+                },
+                {
+                    question: "An occlusive dressing is applied to a large abrasion. This is advantageous because the dressing will accomplish what?",
+                    options: [
+                        "Deliver vitamin C to the wound.",
+                        "Provide an antiseptic for the wound.",
+                        "Maintain a moist environment for healing.",
+                        "Promote mechanical friction for healing."
+                    ],
+                    correct: 2,
+                    rationale: "Occlusive dressings, such as Acuderm, are not adherent to the wound site. They provide a moist wound surface and insulate the wound. The dressing does not have vitamin C or antiseptic capabilities. Acuderm protects against friction."
+                },
+                {
+                    question: "A toddler has a deep laceration contaminated with dirt and sand. Before closing the wound, the nurse should irrigate with what solution?",
+                    options: ["Alcohol", "Normal saline", "Povidone-iodine", "Hydrogen peroxide"],
+                    correct: 1,
+                    rationale: "Normal saline is the only acceptable fluid for irrigation listed. The nurse should cleanse the wound with a forced stream of normal saline or water. Alcohol is not used for wound irrigation. Povidone-iodine is contraindicated for cleansing fresh, open wounds. Hydrogen peroxide can cause formation of subcutaneous gas when applied under pressure."
+                },
+                {
+                    question: "The nurse should know what about Lyme disease?",
+                    options: [
+                        "Very difficult to prevent",
+                        "Easily treated with oral antibiotics in stages 1, 2, and 3",
+                        "Caused by a spirochete that enters the skin through a tick bite",
+                        "Common in geographic areas where the soil contains the mycotic spores that cause the disease"
+                    ],
+                    correct: 2,
+                    rationale: "Lyme disease is caused by Borrelia burgdorferi, a spirochete spread by ticks. The early characteristic rash is erythema migrans. Tick bites should be avoided by entering tick-infested areas with caution. Light-colored clothing should be worn to identify ticks easily. Long-sleeve shirts and long pants tucked into socks should be worn. Early treatment of the erythema migrans (stage 1) can prevent the development of Lyme disease. Lyme disease is caused by a spirochete, not mycotic spores."
+                },
+                {
+                    question: "The school nurse is seeing a child who collected some poison ivy leaves during recess. He says only his hands touched it. What is the most appropriate nursing action?",
+                    options: [
+                        "Soak his hands in warm water.",
+                        "Apply Burow's solution compresses.",
+                        "Rinse his hands in cold running water.",
+                        "Scrub his hands thoroughly with antibacterial soap."
+                    ],
+                    correct: 2,
+                    rationale: "The first recommended action is to rinse his hands in cold running water within 15 minutes of exposure. This will neutralize the urushiol not yet bonded to the skin. Soaking his hands in warm water is effective for soothing the skin lesions after the dermatitis has begun. Antibacterial soap removes protective skin oils and dilutes the urushiol, allowing it to spread."
+                },
+                {
+                    question: "A 6-year-old boy with very fair skin will be joining his family during a beach vacation. What should the nurse recommend?",
+                    options: [
+                        "Keep him off the beach during the daytime hours.",
+                        "Use sunscreen with an SPF of at least 15 and reapply it every 2 to 3 hours.",
+                        "Apply a topical sunscreen product with an SPF of 30 in the morning.",
+                        "Dress him in long pants and long-sleeved shirt and keep him under a beach umbrella."
+                    ],
+                    correct: 1,
+                    rationale: "A sunscreen with an SPF (sun protection factor) of at least 15 is recommended. The sunscreen should be reapplied every 2 to 3 hours and after the child is in the water or sweating excessively. During a beach vacation, avoiding the beach during daytime hours is impractical. The highest risk of sun exposure is from 10 AM to 3 PM. Sunlight exposure should be limited during this time. An SPF of 30 is good, but reapplying it is necessary every 2 to 3 hours and when the child gets wet. Long pants and a shirt are impractical. The beach umbrella can be used with the sunscreen to limit exposure to the sun."
+                },
+                {
+                    question: "The management of a child who has just been stung by a bee or wasp should include applying what?",
+                    options: ["Cool compresses", "Antibiotic cream", "Warm compresses", "Corticosteroid cream"],
+                    correct: 0,
+                    rationale: "Bee or wasp stings are initially treated by carefully removing the stinger, cleansing with soap and water, applying cool compresses, and using common household agents such as lemon juice or a paste made with aspirin and baking soda. Antibiotic cream is unnecessary unless a secondary infection occurs. Warm compresses are avoided. Corticosteroid cream is not part of the initial therapy. If a severe reaction occurs, systemic corticosteroids may be indicated."
+                },
+                {
+                    question: "A parent calls the clinic nurse because his 7-year-old child was bitten by a black widow spider. What action should the nurse advise the parent to take?",
+                    options: [
+                        "Apply warm compresses.",
+                        "Carefully scrape off the stinger.",
+                        "Take the child to the emergency department.",
+                        "Apply a thin layer of corticosteroid cream."
+                    ],
+                    correct: 2,
+                    rationale: "The venom of the black widow spider has a neurotoxic effect. The parent should take the child to the emergency department for treatment with antivenin and muscle relaxants as needed. Warm compresses increase the circulation to the area and facilitate the spread of the venom. The black widow spider does not have a stinger. Corticosteroid cream has no effect on the venom."
+                },
+                {
+                    question: "A school-age child has been bitten on the leg by a large snake that may be poisonous. During transport to an emergency facility, what should the care include?",
+                    options: [
+                        "Apply ice to the snakebite.",
+                        "Immobilize the leg with a splint.",
+                        "Place a loose tourniquet distal to the bite.",
+                        "Apply warm compresses to the snakebite."
+                    ],
+                    correct: 1,
+                    rationale: "The leg should be immobilized. Ice decreases blood flow to the area, which allows the venom to work more destruction and decreases the effect of antivenin on the natural immune mechanisms. A loose tourniquet is placed proximal, not distal, to the area of the bite to delay the flow of lymph. This can delay movement of the venom into the peripheral circulation. The tourniquet should be applied so that a pulse can be felt distal to the bite. Warmth increases circulation to the area and helps the toxin into the peripheral circulation."
+                },
+                {
+                    question: "Parents phone the nurse and say that their child just knocked out a permanent tooth. What should the nurse's instructions to the parents include?",
+                    options: [
+                        "Place the tooth in dry container for transport.",
+                        "Hold the tooth by the crown and not by the root area.",
+                        "Transport the child and tooth to a dentist within 18 hours.",
+                        "Take the child to hospital emergency department if his or her mouth is bleeding."
+                    ],
+                    correct: 1,
+                    rationale: "It is important to avoid touching the root area of the tooth. The tooth should be held by the crown area; rinsed in milk, saline, or running water; and reimplanted as soon as possible. The tooth is kept moist during transport to maintain viability. Cold milk is the most desirable medium for transport. The child needs to be seen by a dentist as soon as possible. Tooth avulsion causes a large amount of bleeding. The child will need to be seen by a dentist because of the loss of a tooth, not the bleeding."
+                },
+                {
+                    question: "Parents are concerned that their 6-year-old son continues to occasionally wet the bed. What does the nurse explain?",
+                    options: [
+                        "This is likely because of increased stress at home.",
+                        "Enuresis usually ceases between 6 and 8 years of age.",
+                        "Drug therapy will be prescribed to treat the enuresis.",
+                        "Testing will be necessary to determine what type of kidney problem exists."
+                    ],
+                    correct: 1,
+                    rationale: "Further data must be gathered before the diagnosis of enuresis is made. Enuresis is the inappropriate voiding of urine at least twice a week. This child does meet the age criterion, but the parents need to be questioned about and keep a diary on the frequency of events. If the bedwetting is infrequent, parents can be encouraged that the child may grow out of this behavior. Drug therapy will not be prescribed until a more complete evaluation is done. Additional assessment information must be gathered, but at this time, there is no indication of renal disease."
+                },
+                {
+                    question: "The nurse is assisting the family of a child with a history of encopresis. What should be included in the nurse's discussion with the family?",
+                    options: [
+                        "Instruct the parents to sit the child on the toilet at twice-daily routine intervals.",
+                        "Instruct the parents that the child will probably need to have daily enemas.",
+                        "Suggest the use of stimulant cathartics weekly.",
+                        "Reassure the family that most problems are resolved successfully, with some relapses during periods of stress."
+                    ],
+                    correct: 3,
+                    rationale: "Children may be unaware of a prior sensation and be unable to control the urge after it begins. They may be so accustomed to bowel accidents that they may be unable to smell or feel them. Family counseling is directed toward reassurance that most problems resolve successfully, although relapses during periods of stress are possible. Sitting the child on the toilet is not recommended because it may intensify the parent-child conflict. Enemas may be needed for impactions, but long-term use prevents the child from assuming responsibility for defecation. Stimulant cathartics may cause cramping that can frighten children."
+                },
+                {
+                    question: "What is an important consideration in the diagnosis of attention deficit hyperactivity disorder (ADHD)?",
+                    options: [
+                        "Learning disabilities are apparent at an early age.",
+                        "The child will always be distracted by external stimuli.",
+                        "Parental observations of the child's behavior are most relevant.",
+                        "It must be determined whether the child's behavior is age appropriate or problematic."
+                    ],
+                    correct: 3,
+                    rationale: "The diagnosis of ADHD is complex. A multidisciplinary evaluation should be done to determine whether the child's behavior is appropriate for the developmental age or whether it is problematic. Learning disabilities are usually not evident until the child enters school. Each child with ADHD responds differently to stimuli. Some children are distracted by internal stimuli and others by external stimuli. Parents can only provide one viewpoint of the child's behavior. Many observers should be asked to provide input with structured tools to facilitate the diagnosis."
+                },
+                {
+                    question: "The nurse is facilitating a conference between the teachers and parents of a 7-year-old child newly diagnosed with attention deficit hyperactivity disorder (ADHD). What does the nurse stress?",
+                    options: [
+                        "Academic subjects should be taught in the afternoon.",
+                        "Low-interest activities in the classroom should be minimized.",
+                        "Visual references should accompany verbal instruction.",
+                        "The child's environment should be visually stimulating."
+                    ],
+                    correct: 2,
+                    rationale: "Verbal instructions should always be accompanied by visual or written instructions. This provides the child with reinforcement and a reference to expectations. Academic subjects should be taught in the morning when the child is experiencing the effects of the morning dose of medication. Low-interest activities should be mixed with high-interest activities to maintain the child's attention. Environmental stimulation should be minimized to help eliminate distractions that can overexcite the child."
+                },
+                {
+                    question: "What is characteristic of children with posttraumatic stress disorder (PTSD)?",
+                    options: [
+                        "Denial as a defense mechanism is unusual.",
+                        "Traumatic effects cannot remain indefinitely.",
+                        "Previous coping strategies and defense mechanisms are not useful.",
+                        "Children often play out the situation over and over again."
+                    ],
+                    correct: 3,
+                    rationale: "The third phase of adjustment to PTSD involves the children playing out the situation over and over to come to terms with their fears. Denial is frequently used as a defense mechanism during the second phase. For some children, traumatic effects can remain indefinitely. Coping is a learned response. During the third stage, the children can be helped to use their coping strategies to deal with their fears."
+                },
+                {
+                    question: "A 9-year-old child has just been diagnosed with recurrent abdominal pain (RAP). In preparing for discharge, the nurse should include what in the home care instructions to the parents?",
+                    options: [
+                        "Following a high-fiber diet",
+                        "Using stimulant laxatives",
+                        "Using ice packs on the abdomen when pain occurs",
+                        "Sitting on the toilet for 30 minutes after each meal"
+                    ],
+                    correct: 0,
+                    rationale: "A high-fiber diet with possible addition of bulk laxatives is beneficial for children with RAP. Bulk-forming laxatives such as psyllium are recommended. Stimulant laxatives may produce painful cramping for the child. Warm packs, such as a heating pad, may help ease the discomfort. Bowel training is recommended to assist the child in establishing regular bowel habits. Thirty minutes is too long for the child to sit on the toilet. The time should be limited to 15 minutes."
+                },
+                {
+                    question: "What is a characteristic of children with depression?",
+                    options: [
+                        "Increased range of affective response",
+                        "Tendency to prefer play instead of schoolwork",
+                        "Change in appetite resulting in weight loss or gain",
+                        "Preoccupation with need to perform well in school"
+                    ],
+                    correct: 2,
+                    rationale: "Physiologic characteristics of children with depression include changes in appetite resulting in weight loss or gain, nonspecific complaints of not feeling well, alterations in sleeping patterns, insomnia or hypersomnia, and constipation. Children who are depressed have sad facial expressions with absent or diminished range of affective response. These children withdraw from previously enjoyed activities and engage in solitary play or work with a lack of interest in play. They are uninterested in doing homework or achieving in school, resulting in lower grades."
+                },
+                {
+                    question: "The school nurse is reviewing the process of wound healing. What is the initial response at the site of injury?",
+                    options: ["Contraction", "Maturation", "Fibroplasia", "Inflammation"],
+                    correct: 3,
+                    rationale: "The initial response at the site of injury is inflammation, a vascular and cellular response that prepares the tissues for the subsequent repair process. Fibroplasia (granulation or proliferation), the second phase of healing, lasts from 5 days to 4 weeks. During contraction and maturation, the third and fourth phases of wound healing, collagen continues to be deposited and organized into layers, compressing the new blood vessels and gradually stopping blood flow across the wound."
+                },
+                {
+                    question: "An older school-age child asks the nurse, 'What is the reason for this topical corticosteroid cream?' What rationale should the nurse give?",
+                    options: [
+                        "The cream is used for an antifungal effect.",
+                        "The cream is used for an analgesic effect.",
+                        "The cream is used for an antibacterial effect.",
+                        "The cream is used for an anti-inflammatory effect."
+                    ],
+                    correct: 3,
+                    rationale: "The glucocorticoids are the therapeutic agents used most widely for skin disorders. Their local anti-inflammatory effects are merely palliative, so the medication must be applied until the disease state undergoes a remission or the causative agent is eliminated. It does not have an antifungal, analgesic, or antibacterial effect."
+                },
+                {
+                    question: "The nurse is caring for a child with a decubiti on the buttocks. The nurse notes that the dressing covering the decubiti is loose. What action should the nurse implement?",
+                    options: [
+                        "Retape the dressing.",
+                        "Remove the dressing.",
+                        "Change the dressing.",
+                        "Reinforce the dressing."
+                    ],
+                    correct: 2,
+                    rationale: "Dressings should always be changed when they are loose or soiled. They should be changed more frequently in areas where contamination is likely (e.g., sacral area, buttocks, tracheal area). The dressing should not be retaped, removed, or reinforced."
+                },
+                {
+                    question: "The nurse is explaining the purpose of using a vacuum-assisted closure (VAC) device to assist in the healing of a wound. What should the nurse explain as the purpose of using a VAC device?",
+                    options: [
+                        "The device will decrease capillary flow.",
+                        "The device applies gentle continuous suction.",
+                        "The device will allow the wound to remain open.",
+                        "The device will prevent the formation of granulation tissue."
+                    ],
+                    correct: 1,
+                    rationale: "A VAC device uses a technique that involves placing a foam dressing into the wound, covering it with an occlusive dressing, and applying gentle continuous suction. The negative pressure of the suction is applied from the foam dressing to the wound surfaces. The mechanical force removes excess fluids from the wound, stimulates formation of granulation tissue, restores capillary flow, and fosters closure of the wound."
+                },
+                {
+                    question: "A child has had contact with some poison ivy. The school nurse understands that the full-blown reaction should be evident after how many days?",
+                    options: ["1 day", "2 days", "3 days", "4 days"],
+                    correct: 1,
+                    rationale: "The full-blown reaction to poison ivy is evident after about 2 days, with linear patches or streaks of erythemic, raised, fluid-filled vesicles; swelling; and persistent itching at the site of contact."
+                },
+                {
+                    question: "The nurse is admitting a child with frostbite. What health care prescription should the nurse question and verify?",
+                    options: [
+                        "Massage the injured tissue.",
+                        "Apply a loose dressing after rewarming.",
+                        "Avoid any application of dry heat to the area.",
+                        "Administer acetaminophen (Tylenol) for discomfort."
+                    ],
+                    correct: 0,
+                    rationale: "A frostbite victim should not have injured tissue rubbed. It is contraindicated because it can cause damage by rupture of crystallized cells. After rewarming, a loose dressing is applied to the affected skin, and analgesia is administered if indicated. Dry heat is not applied."
+                },
+                {
+                    question: "The nurse understands that medications delivered by which route are more likely to cause a drug reaction?",
+                    options: ["Oral", "Topical", "Intravenous", "Intramuscular"],
+                    correct: 2,
+                    rationale: "Drugs administered by the intravenous route are more likely to cause a reaction than the oral, topical, or intramuscular route."
+                }
+            ],
+            
+            'matching': [
+                {
+                    question: "Which term describes 'excessive sensitiveness'?",
+                    options: ["Pruritus", "Anesthesia", "Hyperesthesia", "Paresthesia"],
+                    correct: 2,
+                    rationale: "Hyperesthesia is defined as an abnormal increase in sensitivity to stimuli."
+                },
+                {
+                    question: "Which term describes 'diminished sensation'?",
+                    options: ["Hypesthesia", "Paresthesia", "Hyperesthesia", "Anesthesia"],
+                    correct: 0,
+                    rationale: "Hypesthesia refers to a decreased sensitivity to sensory stimuli."
+                },
+                {
+                    question: "Which wound is defined as a 'division of the skin made with a sharp object'?",
+                    options: ["Incision", "Laceration", "Puncture", "Avulsion"],
+                    correct: 0,
+                    rationale: "An incision is a clean, straight cut made by a sharp instrument like a scalpel or knife."
+                },
+                {
+                    question: "Which wound involves the 'forcible pulling out or extraction of tissue'?",
+                    options: ["Avulsion", "Abrasion", "Puncture", "Laceration"],
+                    correct: 0,
+                    rationale: "An avulsion is a wound where tissue is forcibly torn away or separated."
+                },
+                {
+                    question: "Which wound results from the 'removal of the superficial layers of skin by rubbing or scraping'?",
+                    options: ["Abrasion", "Laceration", "Puncture", "Incision"],
+                    correct: 0,
+                    rationale: "An abrasion is a superficial wound caused by friction that scrapes away the top layers of the skin."
+                },
+                {
+                    question: "Which wound has a 'relatively small opening compared with its depth'?",
+                    options: ["Puncture", "Incision", "Laceration", "Avulsion"],
+                    correct: 0,
+                    rationale: "A puncture wound is caused by a pointed object, creating a small entrance but significant depth."
+                },
+                {
+                    question: "Which wound is described as 'torn or jagged'?",
+                    options: ["Laceration", "Incision", "Puncture", "Abrasion"],
+                    correct: 0,
+                    rationale: "A laceration is a ragged, irregular tear in the skin caused by blunt force trauma."
+                }
+            ],
+            
+            'med-math': [
+                {
+                    question: "A health care provider prescribes methylphenidate hydrochloride (Ritalin), 20 mg PO twice daily. The medication is available as 10 mg tablets. How many tablets should the nurse administer per dose?",
+                    options: ["0.5 tablet", "1 tablet", "2 tablets", "4 tablets"],
+                    correct: 2,
+                    rationale: "Desired dose ÷ Dose per tablet = 20 mg ÷ 10 mg = 2 tablets."
+                },
+                {
+                    question: "A provider prescribes clonidine hydrochloride (Kapvay), 0.3 mg PO daily. It is available as 0.1 mg tablets. How many tablets are needed for one dose?",
+                    options: ["1 tablet", "2 tablets", "3 tablets", "4 tablets"],
+                    correct: 2,
+                    rationale: "0.3 mg ÷ 0.1 mg per tablet = 3 tablets."
+                },
+                {
+                    question: "A provider prescribes sertraline (Zoloft) oral concentrate, 50 mg PO daily. The concentration is 20 mg/mL. How many mL should the nurse administer?",
+                    options: ["1.0 mL", "2.0 mL", "2.5 mL", "5.0 mL"],
+                    correct: 2,
+                    rationale: "50 mg ÷ 20 mg per mL = 2.5 mL."
+                },
+                {
+                    question: "A provider prescribes paroxetine (Paxil), 20 mg PO daily. It is available as 10 mg tablets. How many tablets are needed per dose?",
+                    options: ["1 tablet", "2 tablets", "3 tablets", "4 tablets"],
+                    correct: 1,
+                    rationale: "20 mg ÷ 10 mg per tablet = 2 tablets."
+                },
+                {
+                    question: "A provider prescribes haloperidol (Haldol) oral concentrate, 0.5 mg PO twice daily. The concentration is 1 mg/mL. How many mL should be given per dose?",
+                    options: ["0.25 mL", "0.5 mL", "1.0 mL", "2.0 mL"],
+                    correct: 1,
+                    rationale: "0.5 mg ÷ 1 mg per mL = 0.5 mL."
+                },
+                {
+                    question: "A provider prescribes risperidone (Risperdal) oral concentrate, 2 mg PO twice daily. The concentration is 1 mg/mL. How many mL are needed per dose?",
+                    options: ["1 mL", "2 mL", "3 mL", "4 mL"],
+                    correct: 1,
+                    rationale: "2 mg ÷ 1 mg per mL = 2 mL."
+                }
+            ],
+            
+            'all': []
+        };
+
+        // Combine all questions for the 'all' section
+        sections['all'] = [
+            ...sections['multiple-choice'].map(q => ({...q, section: 'multiple-choice'})),
+            ...sections['matching'].map(q => ({...q, section: 'matching', isMatching: true})),
+            ...sections['med-math'].map(q => ({...q, section: 'med-math', isMedMath: true}))
+        ];
+
+        let currentSection = 'multiple-choice';
+        let currentQuestion = 0;
+        let selectedOption = null;
+        let selectedOptions = [];
+        let isSubmitted = false;
+        let answers = {
+            'multiple-choice': Array(sections['multiple-choice'].length).fill(null),
+            'matching': Array(sections['matching'].length).fill(null),
+            'med-math': Array(sections['med-math'].length).fill(null),
+            'all': Array(sections['all'].length).fill(null)
+        };
+
+        function setSection(section) {
+            currentSection = section;
+            currentQuestion = 0;
+            selectedOption = null;
+            selectedOptions = [];
+            isSubmitted = false;
+            
+            document.querySelectorAll('.section-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            loadQuestion();
+        }
+
+        function isMatchingSection() {
+            if (currentSection === 'all') {
+                const questionData = getCurrentQuestionData();
+                return questionData?.isMatching || questionData?.section === 'matching';
+            }
+            return currentSection === 'matching';
+        }
+
+        function getCurrentQuestionData() {
+            if (currentSection === 'all') {
+                return sections['all'][currentQuestion] || null;
+            } else {
+                return sections[currentSection][currentQuestion];
+            }
+        }
+
+        function loadQuestion() {
+            const questionData = getCurrentQuestionData();
+            
+            if (!questionData) return;
+            
+            const isMatching = isMatchingSection();
+            
+            // Update UI elements visibility
+            document.getElementById('matchingContainer').style.display = isMatching ? 'flex' : 'none';
+            document.getElementById('options').style.display = isMatching ? 'none' : 'flex';
+            document.getElementById('multipleSelectIndicator').style.display = 'none';
+            document.getElementById('multipleSelectInstructions').style.display = 'none';
+            document.getElementById('cancelBtn').classList.remove('show');
+            document.getElementById('submitBtn').style.display = 'none';
+            document.getElementById('questionNumber').textContent = currentQuestion + 1;
+            
+            let totalQuestions = getTotalQuestions();
+            
+            const progress = ((currentQuestion + 1) / totalQuestions) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            document.getElementById('counter').textContent = `${currentQuestion + 1}/${totalQuestions}`;
+            
+            if (isMatching) {
+                document.getElementById('matchingQuestion').textContent = questionData.question;
+                loadMatchingOptions(questionData);
+            } else {
+                document.getElementById('question').textContent = questionData.question;
+                loadOptions(questionData);
+            }
+            
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('rationale').classList.remove('show');
+            
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            const isLastQuestion = currentQuestion >= totalQuestions - 1;
+            document.getElementById('nextBtn').textContent = isLastQuestion ? 'Finish ➡️' : 'Next ➡️';
+            document.getElementById('nextBtn').disabled = true;
+            
+            // Load saved answer state
+            const storedAnswer = answers[currentSection][currentQuestion];
+            if (storedAnswer !== null && storedAnswer !== undefined) {
+                if (isMatching) {
+                    selectedOption = storedAnswer;
+                    highlightMatchingOption(storedAnswer, questionData);
+                    showFeedback(storedAnswer, questionData);
+                    document.getElementById('nextBtn').disabled = false;
+                    document.getElementById('cancelBtn').classList.add('show');
+                } else {
+                    selectedOption = storedAnswer;
+                    highlightSelectedOption(storedAnswer, questionData);
+                    showFeedback(storedAnswer, questionData);
+                    document.getElementById('nextBtn').disabled = false;
+                    document.getElementById('cancelBtn').classList.add('show');
+                }
+            } else {
+                selectedOption = null;
+                selectedOptions = [];
+                isSubmitted = false;
+            }
+        }
+
+        function loadMatchingOptions(questionData) {
+            const matchingOptions = document.getElementById('matchingOptions');
+            matchingOptions.innerHTML = '';
+            
+            if (questionData.options) {
+                questionData.options.forEach((option, index) => {
+                    const optionDiv = document.createElement('div');
+                    optionDiv.className = 'matching-option';
+                    optionDiv.textContent = `${String.fromCharCode(65 + index)}) ${option}`;
+                    optionDiv.onclick = () => selectMatchingOption(index, questionData);
+                    matchingOptions.appendChild(optionDiv);
+                });
+                
+                const storedAnswer = answers[currentSection][currentQuestion];
+                if (storedAnswer !== null && storedAnswer !== undefined) {
+                    highlightMatchingOption(storedAnswer, questionData);
+                }
+            }
+        }
+
+        function loadOptions(questionData) {
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+            
+            if (questionData.options && questionData.options.length > 0) {
+                questionData.options.forEach((option, index) => {
+                    const optionElement = document.createElement('div');
+                    optionElement.className = 'option';
+                    optionElement.innerHTML = `
+                        <div class="option-letter">${String.fromCharCode(65 + index)}</div>
+                        <div class="option-text">${option}</div>
+                    `;
+                    optionElement.onclick = () => selectOption(index, questionData);
+                    optionsContainer.appendChild(optionElement);
+                });
+            } else {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.innerHTML = `
+                    <div class="option-letter">A</div>
+                    <div class="option-text">No options available for this question</div>
+                `;
+                optionsContainer.appendChild(optionElement);
+            }
+        }
+
+        function selectOption(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            answers[currentSection][currentQuestion] = index;
+            selectedOption = index;
+            
+            highlightSelectedOption(index, questionData);
+            showFeedback(index, questionData);
+            document.getElementById('nextBtn').disabled = false;
+            document.getElementById('cancelBtn').classList.add('show');
+        }
+
+        function selectMatchingOption(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            answers[currentSection][currentQuestion] = index;
+            selectedOption = index;
+            
+            document.querySelectorAll('.matching-option').forEach(option => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            const selectedOptionElement = document.querySelectorAll('.matching-option')[index];
+            selectedOptionElement.classList.add('selected');
+            
+            if (index === questionData.correct) {
+                selectedOptionElement.classList.add('correct');
+            } else {
+                selectedOptionElement.classList.add('incorrect');
+                document.querySelectorAll('.matching-option')[questionData.correct].classList.add('correct');
+            }
+            
+            showFeedback(index, questionData);
+            document.getElementById('nextBtn').disabled = false;
+            document.getElementById('cancelBtn').classList.add('show');
+        }
+
+        function highlightMatchingOption(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            const options = document.querySelectorAll('.matching-option');
+            
+            options.forEach((option, i) => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                if (i === index) {
+                    option.classList.add('selected');
+                    if (i === questionData.correct) {
+                        option.classList.add('correct');
+                    } else {
+                        option.classList.add('incorrect');
+                        options[questionData.correct].classList.add('correct');
+                    }
+                }
+            });
+        }
+
+        function highlightSelectedOption(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach((option, i) => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                
+                if (i === index) {
+                    if (i === questionData.correct) {
+                        option.classList.add('correct');
+                    } else {
+                        option.classList.add('incorrect');
+                        if (questionData.correct !== undefined) {
+                            options[questionData.correct].classList.add('correct');
+                        }
+                    }
+                }
+            });
+        }
+
+        function showFeedback(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            const feedback = document.getElementById('feedback');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackText = document.getElementById('feedbackText');
+            const rationale = document.getElementById('rationale');
+            const rationaleText = document.getElementById('rationaleText');
+            
+            if (index === questionData.correct) {
+                feedback.className = 'feedback correct';
+                feedbackIcon.textContent = '✅';
+                feedbackText.textContent = 'Correct! Well done.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '❌';
+                const correctLetter = String.fromCharCode(65 + questionData.correct);
+                feedbackText.textContent = `Incorrect. Correct: ${correctLetter}`;
+            }
+            
+            feedback.style.display = 'flex';
+            rationaleText.textContent = questionData.rationale;
+            rationale.classList.add('show');
+        }
+
+        function cancelSelection() {
+            const questionData = getCurrentQuestionData();
+            
+            if (isMatchingSection()) {
+                answers[currentSection][currentQuestion] = null;
+                selectedOption = null;
+                
+                document.querySelectorAll('.matching-option').forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                document.getElementById('feedback').style.display = 'none';
+                document.getElementById('rationale').classList.remove('show');
+                document.getElementById('nextBtn').disabled = true;
+                document.getElementById('cancelBtn').classList.remove('show');
+            } else {
+                answers[currentSection][currentQuestion] = null;
+                selectedOption = null;
+                
+                const options = document.querySelectorAll('.option');
+                options.forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                document.getElementById('feedback').style.display = 'none';
+                document.getElementById('rationale').classList.remove('show');
+                document.getElementById('nextBtn').disabled = true;
+                document.getElementById('cancelBtn').classList.remove('show');
+            }
+        }
+
+        function nextCard() {
+            const totalQuestions = getTotalQuestions();
+            
+            if (currentQuestion < totalQuestions - 1) {
+                currentQuestion++;
+                selectedOption = null;
+                selectedOptions = [];
+                isSubmitted = false;
+                loadQuestion();
+            } else {
+                let correctCount = 0;
+                let totalAnswered = 0;
+                
+                Object.keys(answers).forEach(section => {
+                    answers[section].forEach((answer, index) => {
+                        if (answer !== null && answer !== undefined) {
+                            totalAnswered++;
+                            const questionData = getQuestionData(section, index);
+                            
+                            if (questionData?.isMatching || questionData?.section === 'matching') {
+                                if (answer === questionData.correct) correctCount++;
+                            } else if (questionData?.isMedMath || questionData?.section === 'med-math') {
+                                if (answer === questionData.correct) correctCount++;
+                            } else {
+                                if (answer === questionData?.correct) correctCount++;
+                            }
+                        }
+                    });
+                });
+                
+                alert(`Quiz completed!\n\nAnswered: ${totalAnswered}\nCorrect: ${correctCount}\n\nClick OK to restart.`);
+                
+                currentSection = 'multiple-choice';
+                currentQuestion = 0;
+                selectedOption = null;
+                selectedOptions = [];
+                isSubmitted = false;
+                answers = {
+                    'multiple-choice': Array(sections['multiple-choice'].length).fill(null),
+                    'matching': Array(sections['matching'].length).fill(null),
+                    'med-math': Array(sections['med-math'].length).fill(null),
+                    'all': Array(sections['all'].length).fill(null)
+                };
+                
+                setSection('multiple-choice');
+            }
+        }
+
+        function previousCard() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                const storedAnswer = answers[currentSection][currentQuestion];
+                
+                if (isMatchingSection()) {
+                    selectedOption = storedAnswer;
+                } else {
+                    selectedOption = storedAnswer;
+                }
+                
+                loadQuestion();
+            }
+        }
+
+        function getTotalQuestions() {
+            if (currentSection === 'all') {
+                return sections['all'].length;
+            } else {
+                return sections[currentSection].length;
+            }
+        }
+
+        function getQuestionData(section, index) {
+            if (section === 'all') {
+                return sections['all'][index];
+            } else {
+                return sections[section][index];
+            }
+        }
+
+        // Initialize
+        setSection('multiple-choice');
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(event) {
+            if (event.key >= '1' && event.key <= '4') {
+                const index = parseInt(event.key) - 1;
+                const questionData = getCurrentQuestionData();
+                if (isMatchingSection()) {
+                    selectMatchingOption(index, questionData);
+                } else {
+                    selectOption(index, questionData);
+                }
+            } else if (event.key >= 'a' && event.key <= 'd') {
+                const index = event.key.charCodeAt(0) - 97;
+                const questionData = getCurrentQuestionData();
+                if (isMatchingSection()) {
+                    selectMatchingOption(index, questionData);
+                } else {
+                    selectOption(index, questionData);
+                }
+            } else if (event.key === 'ArrowLeft') {
+                if (!document.getElementById('prevBtn').disabled) {
+                    previousCard();
+                }
+            } else if (event.key === 'ArrowRight') {
+                if (!document.getElementById('nextBtn').disabled) {
+                    nextCard();
+                }
+            } else if (event.key === ' ' || event.key === 'Spacebar') {
+                if (!document.getElementById('nextBtn').disabled) {
+                    nextCard();
+                }
+            } else if (event.key === 'Escape') {
+                cancelSelection();
+            }
+        });
+    </script>
+</body>
+</html>
